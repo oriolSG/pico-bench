@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Benchtrace</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/app/style.css" />
+</head>
+<body>
+  <header>
+    <img src="/favicon.svg" alt="" width="22" height="22" />
+    <h1>Benchtrace</h1>
+    <button id="connect"></button>
+    <span id="device"></span>
+    <span class="grow"></span>
+    <button id="open" class="quiet">Open</button>
+    <button id="save" class="quiet">Save</button>
+    <button id="about" class="quiet" popovertarget="help">Help</button>
+    <input id="file" type="file" accept=".sr,.lwcap" hidden />
+  </header>
+
+  <form id="recipe" autocomplete="off">
+    <button id="record" type="submit"><i></i><span>Record</span></button>
+    <p>
+      <label>Record for <select id="length"></select></label>
+      <label>at <select id="rate"></select></label>
+      <span>on <button type="button" id="channels" popovertarget="pins"></button></span>
+      <label>starting <select id="when"><option value="now">right away</option><option value="edge">when</option></select></label>
+      <span id="trigger">
+        <select id="t-channel" aria-label="Channel that starts the recording"></select>
+        <select id="t-kind" aria-label="What it must do"><option value="falling">goes low</option><option value="rising">goes high</option><option value="edge">changes</option></select>
+        <label>and keep <select id="t-before"><option value="0">nothing</option><option value="10">10%</option><option value="25">25%</option><option value="50">50%</option></select> from before</label>
+      </span>
+    </p>
+    <span id="fit-note"></span>
+  </form>
+
+  <div id="pins" popover>
+    <h2>Channels to record</h2>
+    <p>Click the pins you wired up. The Pico also records any channel below the highest one you pick.</p>
+    <div id="header-pins"></div>
+    <div class="row"><button type="button" id="pins-8">CH0-7</button><button type="button" id="pins-16">CH0-15</button></div>
+  </div>
+
+  <div id="help" popover>
+    <h2>Moving around</h2>
+    <dl>
+      <dt>Wheel</dt><dd>Zoom at the pointer</dd>
+      <dt>Drag</dt><dd>Move along the recording</dd>
+      <dt>Drag on the ruler</dt><dd>Measure a time</dd>
+      <dt>Shift + drag on a signal</dt><dd>Measure from edge to edge, and count edges</dd>
+      <dt>Double-click</dt><dd>Zoom to that pulse</dd>
+      <dt>R</dt><dd>Record or stop</dd>
+      <dt>F</dt><dd>Show the whole recording</dd>
+      <dt>Arrows, + and -</dt><dd>Move and zoom</dd>
+      <dt>Esc</dt><dd>Clear the measurement</dd>
+    </dl>
+    <p>Benchtrace is free software under the GPL, version 3 or later, with no warranty. <a href="https://github.com/oriolSG/pico-bench" target="_blank" rel="noopener">Source code</a>. It is based on logicweb by Daniel Tralamazza and uses the sigrok protocol decoders.</p>
+  </div>
+
+  <canvas id="overview" height="40" aria-label="Whole recording. Drag to move."></canvas>
+
+  <main>
+    <div id="empty">
+      <h2>See what your wires are saying</h2>
+      <p>Connect the analyzer Pico over USB, or try everything with a simulated one.</p>
+      <div class="row"><button id="empty-connect" class="main">Connect a Pico</button><button id="empty-demo">Use a simulated Pico</button></div>
+      <p id="browser-note"></p>
+    </div>
+    <div id="scroll">
+      <div id="corner"></div>
+      <canvas id="ruler" aria-label="Time ruler. Drag to measure."></canvas>
+      <div id="names"></div>
+      <canvas id="plot" tabindex="0" aria-label="Signals"></canvas>
+    </div>
+  </main>
+
+  <section id="decoded">
+    <div id="decoders">
+      <div class="bar"><h2>Decoders</h2><button id="add">Add decoder</button></div>
+      <ul id="decoder-list"></ul>
+    </div>
+    <div id="values">
+      <div class="bar"><h2>Decoded values</h2><input id="filter" type="search" placeholder="Filter" aria-label="Filter decoded values" /><span id="value-count"></span><span class="grow"></span><button id="csv" class="quiet">Save as CSV</button></div>
+      <div id="table"><table><tbody id="rows"></tbody></table></div>
+    </div>
+  </section>
+
+  <footer><span id="readout"></span><span class="grow"></span><span id="summary"></span></footer>
+  <div id="toast" role="status" hidden><span></span><button class="quiet" aria-label="Dismiss">Close</button></div>
+
+  <dialog id="chooser">
+    <form method="dialog">
+      <div id="pick">
+        <input id="search" type="search" placeholder="Search protocols" aria-label="Search protocols" />
+        <ul id="choices"></ul>
+      </div>
+      <div id="setup"></div>
+    </form>
+  </dialog>
+  <script type="module" src="/src/app/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/private/
+*.kicad_prl
+*-backups/
+fp-info-cache
+__pycache__/
+/app/.git-upstream/
