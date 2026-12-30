@@ -98,9 +98,9 @@ The two lids are not interchangeable. A printed lid comes out cloudy: you see th
 ### Laser-cut version
 1. Measure the sheet. The slots are 3.2 mm wide, for sheet of about 3.0 mm. For any other thickness, change "Real thickness of the sheet" in the base plate of the 3D design and export again.
 2. Cut a test slot in scrap first. The SVGs already allow 0.15 mm for the beam, so turn that setting off in the laser's software. The DXFs are drawn at true size with no allowance, for a cutting service.
-3. In the SVGs, red is an outline, blue is a hole and filled shapes are lettering, engraved about 0.3 mm deep. In the DXFs the lettering is on the `ENGRAVE` layer: tell the service not to cut through it.
+3. In the SVGs, red is an outline, blue is a hole and filled shapes are the logo and lettering, engraved about 0.3 mm deep. In the DXFs they are on the `ENGRAVE` layer: tell the service not to cut through them.
 4. Screw the four standoffs to the base. Push the 16 mm screws up through the base, put two spacer rings on each, then the board, then the nuts.
-5. Stand the walls in their slots with the lettering outside and USB-C at the back. The front and back walls cover the ends of the side walls.
+5. Stand the walls in their slots with the logo and lettering outside and USB-C at the back. The front and back walls cover the ends of the side walls.
 6. Plug in the Picos, fit the lid over the wall tabs and tighten until just snug.
 
 ## Files
